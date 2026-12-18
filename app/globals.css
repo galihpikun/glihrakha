@@ -533,6 +533,51 @@ html {
   box-shadow: inset 1px 1px 0 var(--bevel-light);
 }
 
+/* Stepped low-frame retro idle bob for the ROSS.AVATAR window */
+.retro-bob {
+  --bob-dist: -10px;
+  animation: retro-window-bob 1.8s steps(1, end) infinite;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .retro-bob {
+    --bob-dist: -16px;
+  }
+}
+
+@keyframes retro-window-bob {
+  0%,
+  91.66%,
+  100% {
+    transform: translateY(0px);
+  }
+  8.33%,
+  83.33% {
+    transform: translateY(calc(var(--bob-dist) * 0.25));
+  }
+  16.66%,
+  75% {
+    transform: translateY(calc(var(--bob-dist) * 0.5));
+  }
+  25%,
+  66.66% {
+    transform: translateY(calc(var(--bob-dist) * 0.75));
+  }
+  33.33%,
+  58.33% {
+    transform: translateY(calc(var(--bob-dist) * 0.93));
+  }
+  41.66%,
+  50% {
+    transform: translateY(var(--bob-dist));
+  }
+}
+
+.retro-bob:hover {
+  animation-play-state: paused;
+}
+
 /* Accessibility: Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -541,5 +586,8 @@ html {
   .retro-btn,
   .retro-card-link {
     transition: none;
+  }
+  .retro-bob {
+    animation: none;
   }
 }

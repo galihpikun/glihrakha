@@ -91,7 +91,7 @@ export default function HeroSection() {
               title="ROSS.AVATAR"
               icon={<PixelImage className="w-3.5 h-3.5" />}
               large
-              className="w-64 sm:w-68 md:w-72"
+              className="w-64 sm:w-68 md:w-72 retro-bob"
               bodyClassName="p-2.5 bg-[var(--surface-sunken)]"
               statusBar={
                 <>
