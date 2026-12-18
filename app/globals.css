@@ -10,27 +10,17 @@ html {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-pixelify-sans), var(--font-jakarta-sans), monospace;
+  --font-pixel: var(--font-silkscreen), var(--font-ibm-plex-mono), monospace;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -41,76 +31,515 @@ html {
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --color-ink: var(--ink);
   --color-hover: var(--hover);
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
 }
 
+/* ==========================================================================
+   LIGHT MODE — PASTEL Y2K RETRO DESKTOP
+   ========================================================================== */
 :root {
-  --radius: 0.625rem;
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #0f172a;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #1e293b;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #059669;
-  --hover: #0f172a;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #059669;
+  --radius: 2px;
+  --ink: #1c163a;
+  --background: #f5d8ea;
+  --foreground: #1c163a;
+  --card: #fffaf2;
+  --card-alt: #f2ebff;
+  --card-foreground: #1c163a;
+  --surface-sunken: #efe8fb;
+  --surface-input: #ffffff;
+  --surface-chrome: #e9d9f7;
+  --popover: #fffaf2;
+  --popover-foreground: #1c163a;
+  --primary: #1c163a;
+  --primary-foreground: #fffaf2;
+  --secondary: #e7dcfa;
+  --secondary-foreground: #1c163a;
+  --muted: #f0e6f8;
+  --muted-foreground: #4c406b;
+  --accent: #096646;
+  --accent-fill: #70ebb5;
+  --accent-foreground: #1c163a;
+  --accent-pink: #ff85c0;
+  --accent-pink-text: #a1165e;
+  --accent-lavender: #bfa6ff;
+  --accent-cyan: #67dde8;
+  --accent-mint: #70ebb5;
+  --accent-peach: #ffb685;
+  --accent-yellow: #ffe375;
+  --destructive: #d9264a;
+  --border: #1c163a;
+  --border-soft: rgba(28, 22, 58, 0.22);
+  --input: #1c163a;
+  --ring: #096646;
+  --hover: #1c163a;
+
+  /* Bevel & Shadow Tokens */
+  --bevel-light: rgba(255, 255, 255, 0.92);
+  --bevel-shade: rgba(28, 22, 58, 0.18);
+  --bevel-deep: #1c163a;
+  --win-shadow: 4px 4px 0px #1c163a;
+  --win-shadow-lg: 6px 6px 0px #1c163a;
+  --btn-shadow: 2px 2px 0px #1c163a;
+  --titlebar-default-bg: #bfa6ff;
+  --titlebar-default-fg: #1c163a;
+  --taskbar-bg: #f3e4fa;
+  --footer-bg: #ebd9f7;
+  --marquee-bg: #fff5d6;
+  --desktop-dot: rgba(112, 66, 152, 0.17);
+  --desktop-bg-image:
+    radial-gradient(var(--desktop-dot) 1.25px, transparent 1.25px),
+    linear-gradient(135deg, #d6ecff 0%, #f7d9ec 46%, #e7dcff 100%);
+  --ctrl-bg: #fff7ee;
+  --ctrl-fg: #1c163a;
+  --ctrl-close-bg: #ff85a2;
+  --address-bg: #ffffff;
+  --logoloop-fade: #fff5d6;
 }
 
+/* ==========================================================================
+   DARK MODE — MIDNIGHT RETRO CYBER DESKTOP
+   ========================================================================== */
 .dark {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --card: #0d1527;
-  --card-foreground: #f8fafc;
-  --popover: #020617;
-  --popover-foreground: #f8fafc;
-  --primary: #f8fafc;
-  --primary-foreground: #020617;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #16C47F;
+  --ink: #070812;
+  --background: #0e1026;
+  --foreground: #f3f1ff;
+  --card: #191c3a;
+  --card-alt: #21193f;
+  --card-foreground: #f3f1ff;
+  --surface-sunken: #101229;
+  --surface-input: #0e1024;
+  --surface-chrome: #23264c;
+  --popover: #191c3a;
+  --popover-foreground: #f3f1ff;
+  --primary: #3cf0d5;
+  --primary-foreground: #070812;
+  --secondary: #262952;
+  --secondary-foreground: #f3f1ff;
+  --muted: #202347;
+  --muted-foreground: #b8bce0;
+  --accent: #3cf0d5;
+  --accent-fill: #12705a;
+  --accent-foreground: #ecfff9;
+  --accent-pink: #b32b74;
+  --accent-pink-text: #ff8bd2;
+  --accent-lavender: #5b3eb5;
+  --accent-cyan: #126b82;
+  --accent-mint: #12705a;
+  --accent-peach: #9d492d;
+  --accent-yellow: #7f5f0f;
+  --destructive: #e5486d;
+  --border: #070812;
+  --border-soft: rgba(168, 178, 255, 0.24);
+  --input: #4c5694;
+  --ring: #3cf0d5;
   --hover: #ffffff;
-  --accent-foreground: #020617;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: #16C47F;
+
+  /* Bevel & Shadow Tokens */
+  --bevel-light: rgba(176, 186, 255, 0.28);
+  --bevel-shade: rgba(4, 5, 14, 0.55);
+  --bevel-deep: #05060f;
+  --win-shadow: 4px 4px 0px #05060f;
+  --win-shadow-lg: 6px 6px 0px #05060f;
+  --btn-shadow: 2px 2px 0px #05060f;
+  --titlebar-default-bg: #5b3eb5;
+  --titlebar-default-fg: #f7f4ff;
+  --taskbar-bg: #171a36;
+  --footer-bg: #13152e;
+  --marquee-bg: #131632;
+  --desktop-dot: rgba(108, 128, 224, 0.16);
+  --desktop-bg-image:
+    radial-gradient(var(--desktop-dot) 1.25px, transparent 1.25px),
+    linear-gradient(155deg, #0b1829 0%, #11122b 45%, #1d1238 100%);
+  --ctrl-bg: #292d59;
+  --ctrl-fg: #f3f1ff;
+  --ctrl-close-bg: #a82854;
+  --address-bg: #0f1126;
+  --logoloop-fade: #131632;
+}
+
+/* Accent Color Map for Title Bars */
+[data-win-accent="pink"] {
+  --win-tb-bg: var(--accent-pink);
+  --win-tb-fg: #1c163a;
+}
+[data-win-accent="lavender"] {
+  --win-tb-bg: var(--accent-lavender);
+  --win-tb-fg: #1c163a;
+}
+[data-win-accent="cyan"] {
+  --win-tb-bg: var(--accent-cyan);
+  --win-tb-fg: #1c163a;
+}
+[data-win-accent="mint"] {
+  --win-tb-bg: var(--accent-mint);
+  --win-tb-fg: #1c163a;
+}
+[data-win-accent="peach"] {
+  --win-tb-bg: var(--accent-peach);
+  --win-tb-fg: #1c163a;
+}
+[data-win-accent="yellow"] {
+  --win-tb-bg: var(--accent-yellow);
+  --win-tb-fg: #1c163a;
+}
+
+.dark [data-win-accent="pink"],
+.dark [data-win-accent="lavender"],
+.dark [data-win-accent="cyan"],
+.dark [data-win-accent="mint"],
+.dark [data-win-accent="peach"],
+.dark [data-win-accent="yellow"] {
+  --win-tb-fg: #f8f7ff;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--border-soft);
+    outline-color: var(--ring);
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
   }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="tab"]:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+  button:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ==========================================================================
+   DESKTOP WALLPAPER & RETRO SURFACES
+   ========================================================================== */
+.retro-desktop {
+  background-color: var(--background);
+  background-image: var(--desktop-bg-image);
+  background-size: 16px 16px, 100% 100%;
+  background-attachment: fixed;
+  color: var(--foreground);
+}
+
+.retro-window {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    var(--win-shadow);
+}
+
+.retro-window-alt {
+  background-color: var(--card-alt);
+  color: var(--card-foreground);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    var(--win-shadow);
+}
+
+.retro-window-lg {
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    var(--win-shadow-lg);
+}
+
+.retro-titlebar {
+  background-color: var(--win-tb-bg, var(--titlebar-default-bg));
+  color: var(--win-tb-fg, var(--titlebar-default-fg));
+  border-bottom: 2px solid var(--border);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+.retro-win-ctrl {
+  width: 20px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ctrl-bg);
+  color: var(--ctrl-fg);
+  border: 2px solid var(--border);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-shade);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.retro-win-ctrl-close {
+  background-color: var(--ctrl-close-bg);
+  color: #1c163a;
+}
+
+.dark .retro-win-ctrl-close {
+  color: #fff5f8;
+}
+
+.retro-inset {
+  background-color: var(--surface-sunken);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-shade),
+    inset -2px -2px 0 var(--bevel-light);
+}
+
+.retro-panel {
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-shade);
+}
+
+.retro-statusbar {
+  background-color: var(--surface-chrome);
+  border-top: 2px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+/* Chunky Retro Buttons */
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--surface-chrome);
+  color: var(--foreground);
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    var(--btn-shadow);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.retro-btn:hover:not(:disabled) {
+  background-color: var(--secondary);
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    3px 3px 0px var(--bevel-deep);
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-shade),
+    inset -1px -1px 0 var(--bevel-light),
+    0px 0px 0px var(--bevel-deep);
+}
+
+.retro-btn-primary {
+  background-color: var(--accent-fill);
+  color: var(--accent-foreground);
+}
+
+.retro-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-mint);
+  color: #1c163a;
+}
+
+.dark .retro-btn-primary:hover:not(:disabled) {
+  background-color: #198c72;
+  color: #ffffff;
+}
+
+.retro-btn-pink {
+  background-color: var(--accent-pink);
+  color: #1c163a;
+}
+
+.dark .retro-btn-pink {
+  color: #fff8fc;
+}
+
+.retro-btn-pink:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+/* Badges / Tags */
+.retro-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--surface-sunken);
+  color: var(--foreground);
+  box-shadow: inset 1px 1px 0 var(--bevel-light);
+  font-family: var(--font-mono);
+}
+
+.retro-chip-accent {
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--accent-fill);
+  color: var(--accent-foreground);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.35), 2px 2px 0 var(--bevel-deep);
+}
+
+/* Form Inputs */
+.retro-input {
+  background-color: var(--surface-input);
+  color: var(--foreground);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-shade),
+    inset -1px -1px 0 var(--bevel-light);
+  font-family: var(--font-mono);
+}
+
+.retro-input:focus {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+/* Classic dashed/dotted divider */
+.retro-divider {
+  border-bottom: 2px dashed var(--border-soft);
+}
+
+.retro-taskbar {
+  background-color: var(--taskbar-bg);
+  border: 2px solid var(--border);
+  border-radius: 2px;
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    var(--win-shadow);
+}
+
+/* Hover lift for clickable project browser windows */
+.retro-card-link {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.retro-card-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-light),
+    inset -2px -2px 0 var(--bevel-shade),
+    6px 6px 0px var(--bevel-deep);
+}
+
+.retro-card-link:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 2px 2px 0 var(--bevel-shade),
+    inset -2px -2px 0 var(--bevel-light),
+    2px 2px 0px var(--bevel-deep);
+}
+
+.retro-card-link:focus-visible {
+  outline: 3px dashed var(--accent);
+  outline-offset: 4px;
+}
+
+/* Consistent focus visibility */
+.retro-focus:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+/* Retro range slider for audio/video */
+.retro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border: 2px solid var(--border);
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+.retro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  border: 2px solid var(--border);
+  background: var(--accent-fill);
+  box-shadow: inset 1px 1px 0 var(--bevel-light);
+  cursor: pointer;
+}
+
+.retro-slider::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 1px;
+  background: var(--accent-fill);
+  box-shadow: inset 1px 1px 0 var(--bevel-light);
+  cursor: pointer;
 }
 
 .no-scrollbar,
 .experience-track {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .no-scrollbar::-webkit-scrollbar,
 .experience-track::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
   width: 0;
   height: 0;
+}
+
+/* Crisp retro scrollbars on desktop */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-sunken);
+  border-left: 2px solid var(--border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-chrome);
+  border: 2px solid var(--border);
+  box-shadow: inset 1px 1px 0 var(--bevel-light);
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .retro-btn,
+  .retro-card-link {
+    transition: none;
+  }
 }

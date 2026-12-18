@@ -9,11 +9,11 @@ import {
   Volume2,
   VolumeX,
   X,
-  Disc3,
   AlertCircle,
 } from "lucide-react";
 import AlbumArtwork from "./AlbumArtwork";
 import { albumsData } from "./popCultureData";
+import { PixelDisc } from "@/components/retro/PixelIcons";
 
 function formatTime(seconds) {
   if (isNaN(seconds) || seconds < 0) return "0:00";
@@ -38,7 +38,6 @@ export default function MusicPlayer({
   const audioRef = useRef(null);
   const currentTrack = albumsData[trackIndex] || albumsData[0];
 
-  // Pause audio when popover closes or unmounts
   useEffect(() => {
     if (!isOpen && audioRef.current) {
       audioRef.current.pause();
@@ -54,33 +53,26 @@ export default function MusicPlayer({
     };
   }, []);
 
-  // Track switching handler
-  const changeTrack = useCallback(
-    (newIndex, autoPlay = true) => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
-      setTrackIndex(newIndex);
-      setCurrentTime(0);
-      setDuration(0);
-      setHasError(false);
+  const changeTrack = useCallback((newIndex, autoPlay = true) => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    setTrackIndex(newIndex);
+    setCurrentTime(0);
+    setDuration(0);
+    setHasError(false);
 
-      if (autoPlay) {
-        setTimeout(() => {
-          if (audioRef.current) {
-            audioRef.current
-              .play()
-              .catch((err) => {
-                console.log("Audio playback error/policy:", err);
-                setIsPlaying(false);
-              });
-          }
-        }, 50);
-      }
-    },
-    []
-  );
+    if (autoPlay) {
+      setTimeout(() => {
+        if (audioRef.current) {
+          audioRef.current.play().catch(() => {
+            setIsPlaying(false);
+          });
+        }
+      }, 50);
+    }
+  }, []);
 
   const handleNext = () => {
     const nextIdx = (trackIndex + 1) % albumsData.length;
@@ -94,19 +86,13 @@ export default function MusicPlayer({
 
   const togglePlay = () => {
     if (!audioRef.current) return;
-
     if (isPlaying) {
       audioRef.current.pause();
     } else {
       audioRef.current
         .play()
-        .then(() => {
-          setHasError(false);
-        })
-        .catch((err) => {
-          console.error("Audio playback error:", err);
-          setHasError(true);
-        });
+        .then(() => setHasError(false))
+        .catch(() => setHasError(true));
     }
   };
 
@@ -118,13 +104,10 @@ export default function MusicPlayer({
   };
 
   const handleSeekChange = (e) => {
-    const targetTime = parseFloat(e.target.value);
-    setCurrentTime(targetTime);
+    setCurrentTime(parseFloat(e.target.value));
   };
 
-  const handleSeekStart = () => {
-    setIsSeeking(true);
-  };
+  const handleSeekStart = () => setIsSeeking(true);
 
   const handleSeekEnd = (e) => {
     const targetTime = parseFloat(e.target.value);
@@ -137,7 +120,10 @@ export default function MusicPlayer({
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="flex flex-col bg-white dark:bg-[#0d1527] text-slate-900 dark:text-white rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl p-4 sm:p-5">
+    <div
+      data-win-accent="pink"
+      className="retro-window retro-window-lg flex flex-col overflow-hidden text-foreground"
+    >
       {/* Hidden Audio Element */}
       <audio
         ref={audioRef}
@@ -155,97 +141,87 @@ export default function MusicPlayer({
             setDuration(audioRef.current.duration || 0);
           }
         }}
-        onEnded={() => {
-          handleNext();
-        }}
-        onError={(e) => {
-          console.warn("Audio load error:", e);
+        onEnded={handleNext}
+        onError={() => {
           setHasError(true);
           setIsPlaying(false);
         }}
       />
 
-      {/* Top Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10 mb-4">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-          <span className="font-mono text-[10px] text-accent tracking-widest uppercase font-semibold flex items-center gap-1.5">
-            <Disc3 className="w-3 h-3" />
-            <span>COMPACT AUDIO PLAYER</span>
+      {/* Retro Title Bar with real Close Button */}
+      <div className="retro-titlebar px-2.5 py-1.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <PixelDisc className="w-3.5 h-3.5" />
+          <span className="font-pixel text-[10px] tracking-wide truncate">
+            AUDIO_PLAYER.EXE
           </span>
         </div>
-
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[10px] text-slate-400 dark:text-gray-500">
-            0{trackIndex + 1} / 0{albumsData.length}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="font-pixel text-[9px]">
+            0{trackIndex + 1}/0{albumsData.length}
           </span>
           {onClose && (
             <button
               onClick={onClose}
               type="button"
-              className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded-md transition-colors cursor-pointer"
-              aria-label="Close music player">
-              <X className="w-4 h-4" />
+              className="retro-win-ctrl retro-win-ctrl-close retro-focus"
+              aria-label="Close music player"
+            >
+              <X className="w-3 h-3" aria-hidden="true" />
             </button>
           )}
         </div>
       </div>
 
-      {/* Main Track & Artwork Section */}
-      <div className="flex items-center gap-4 sm:gap-5 mb-5">
-        {/* Spinning Album Artwork */}
-        <AlbumArtwork
-          artwork={currentTrack.artwork}
-          isPlaying={isPlaying}
-          alt={currentTrack.albumName}
-        />
+      {/* Player Body */}
+      <div className="p-4 flex flex-col gap-4">
+        <div className="retro-inset p-3 flex items-center gap-3.5">
+          <AlbumArtwork
+            artwork={currentTrack.artwork}
+            isPlaying={isPlaying}
+            alt={currentTrack.albumName}
+          />
 
-        {/* Track Metadata */}
-        <div className="flex flex-col flex-1 min-w-0">
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="font-mono text-[10px] text-accent font-semibold tracking-wider">
+          <div className="flex flex-col flex-1 min-w-0">
+            <span className="font-pixel text-[9px] text-[var(--accent)] tracking-wider mb-1">
               {currentTrack.badge}
             </span>
-            {isPlaying && (
-              <span className="flex items-end gap-0.5 h-2.5 ml-1" aria-hidden="true">
-                <span className="w-0.5 bg-accent rounded-full animate-[bounce_0.8s_infinite] h-2" />
-                <span className="w-0.5 bg-accent rounded-full animate-[bounce_0.6s_infinite_0.2s] h-3" />
-                <span className="w-0.5 bg-accent rounded-full animate-[bounce_0.9s_infinite_0.4s] h-1.5" />
-              </span>
-            )}
+
+            <h4
+              className="font-display text-lg font-bold text-foreground truncate leading-snug"
+              title={currentTrack.trackTitle}
+            >
+              {currentTrack.trackTitle}
+            </h4>
+
+            <p
+              className="text-xs font-semibold text-foreground truncate"
+              title={currentTrack.artist}
+            >
+              {currentTrack.artist}
+            </p>
+
+            <p
+              className="text-[11px] font-mono text-muted-foreground truncate mt-0.5"
+              title={currentTrack.albumName}
+            >
+              {currentTrack.albumName}
+            </p>
           </div>
-
-          <h4
-            className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate leading-snug"
-            title={currentTrack.trackTitle}>
-            {currentTrack.trackTitle}
-          </h4>
-
-          <p
-            className="text-xs sm:text-sm font-medium text-slate-700 dark:text-gray-300 truncate"
-            title={currentTrack.artist}>
-            {currentTrack.artist}
-          </p>
-
-          <p
-            className="text-[11px] font-mono text-slate-400 dark:text-gray-500 truncate mt-0.5"
-            title={currentTrack.albumName}>
-            {currentTrack.albumName}
-          </p>
         </div>
-      </div>
 
-      {/* Error alert if audio fails to load */}
-      {hasError && (
-        <div className="flex items-center gap-2 p-2 mb-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-500 text-xs font-mono">
-          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-          <span>Unable to play track file. Check browser policy.</span>
-        </div>
-      )}
+        {hasError && (
+          <div className="flex items-center gap-2 p-2 border-2 border-[var(--destructive)] bg-[var(--destructive)]/10 text-foreground text-xs font-mono">
+            <AlertCircle
+              className="w-3.5 h-3.5 text-[var(--destructive)] shrink-0"
+              aria-hidden="true"
+            />
+            <span>Unable to play track file. Check browser policy.</span>
+          </div>
+        )}
 
-      {/* Seek Progress Bar */}
-      <div className="flex flex-col gap-1 mb-4">
-        <div className="relative w-full flex items-center group/slider py-1">
+        {/* Seek Bar */}
+        <div className="flex flex-col gap-1">
           <input
             type="range"
             min={0}
@@ -257,70 +233,69 @@ export default function MusicPlayer({
             onMouseUp={handleSeekEnd}
             onTouchStart={handleSeekStart}
             onTouchEnd={handleSeekEnd}
-            className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accent focus:outline-none transition-all"
+            className="retro-slider w-full"
             style={{
-              background: `linear-gradient(to right, #16c47f 0%, #16c47f ${progressPercent}%, rgba(255,255,255,0.1) ${progressPercent}%, rgba(255,255,255,0.1) 100%)`,
+              background: `linear-gradient(to right, var(--accent-fill) 0%, var(--accent-fill) ${progressPercent}%, var(--surface-sunken) ${progressPercent}%, var(--surface-sunken) 100%)`,
             }}
             aria-label="Audio progress slider"
           />
+          <div className="flex justify-between items-center font-mono text-[10px] text-muted-foreground">
+            <span>{formatTime(currentTime)}</span>
+            <span>{formatTime(duration)}</span>
+          </div>
         </div>
 
-        {/* Time display */}
-        <div className="flex justify-between items-center font-mono text-[10px] text-slate-400 dark:text-gray-500">
-          <span>{formatTime(currentTime)}</span>
-          <span>{formatTime(duration)}</span>
-        </div>
-      </div>
-
-      {/* Control Buttons */}
-      <div className="flex items-center justify-between pt-1">
-        {/* Mute Toggle */}
-        <button
-          onClick={toggleMute}
-          type="button"
-          className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
-          aria-label={isMuted ? "Unmute audio" : "Mute audio"}>
-          {isMuted ? (
-            <VolumeX className="w-4 h-4 text-red-400" />
-          ) : (
-            <Volume2 className="w-4 h-4" />
-          )}
-        </button>
-
-        {/* Core Playback: Prev, Play/Pause, Next */}
-        <div className="flex items-center gap-3">
+        {/* Controls */}
+        <div className="flex items-center justify-between gap-2">
           <button
-            onClick={handlePrev}
+            onClick={toggleMute}
             type="button"
-            className="p-2 rounded-full text-slate-600 dark:text-gray-300 hover:text-accent hover:bg-slate-100 dark:hover:bg-white/5 transition-all duration-200 cursor-pointer active:scale-95"
-            aria-label="Previous track">
-            <SkipBack className="w-4 h-4 fill-current" />
-          </button>
-
-          <button
-            onClick={togglePlay}
-            type="button"
-            className="w-11 h-11 rounded-full bg-accent text-white dark:text-slate-950 flex items-center justify-center hover:bg-accent/90 shadow-lg shadow-accent/20 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-            aria-label={isPlaying ? "Pause track" : "Play track"}>
-            {isPlaying ? (
-              <Pause className="w-5 h-5 fill-current" />
+            className="retro-btn w-9 h-9 p-0 retro-focus"
+            aria-label={isMuted ? "Unmute audio" : "Mute audio"}
+          >
+            {isMuted ? (
+              <VolumeX className="w-4 h-4 text-[var(--destructive)]" aria-hidden="true" />
             ) : (
-              <Play className="w-5 h-5 fill-current ml-0.5" />
+              <Volume2 className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
 
-          <button
-            onClick={handleNext}
-            type="button"
-            className="p-2 rounded-full text-slate-600 dark:text-gray-300 hover:text-accent hover:bg-slate-100 dark:hover:bg-white/5 transition-all duration-200 cursor-pointer active:scale-95"
-            aria-label="Next track">
-            <SkipForward className="w-4 h-4 fill-current" />
-          </button>
-        </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handlePrev}
+              type="button"
+              className="retro-btn w-9 h-9 p-0 retro-focus"
+              aria-label="Previous track"
+            >
+              <SkipBack className="w-4 h-4 fill-current" aria-hidden="true" />
+            </button>
 
-        {/* Looping indicator badge */}
-        <div className="font-mono text-[9px] px-2 py-0.5 rounded-full border border-slate-200 dark:border-white/10 text-slate-400 dark:text-gray-500 uppercase tracking-wider">
-          LOOP 2/2
+            <button
+              onClick={togglePlay}
+              type="button"
+              className="retro-btn retro-btn-primary w-11 h-11 p-0 retro-focus"
+              aria-label={isPlaying ? "Pause track" : "Play track"}
+            >
+              {isPlaying ? (
+                <Pause className="w-5 h-5 fill-current" aria-hidden="true" />
+              ) : (
+                <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              onClick={handleNext}
+              type="button"
+              className="retro-btn w-9 h-9 p-0 retro-focus"
+              aria-label="Next track"
+            >
+              <SkipForward className="w-4 h-4 fill-current" aria-hidden="true" />
+            </button>
+          </div>
+
+          <span className="retro-tag px-2 py-1 font-pixel text-[8px]">
+            LOOP 2/2
+          </span>
         </div>
       </div>
     </div>

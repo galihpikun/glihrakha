@@ -7,10 +7,17 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  RetroSectionHeader,
+  RetroWindow,
+} from "@/components/retro/RetroUI";
+import { PixelDoc } from "@/components/retro/PixelIcons";
 
 const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
   ssr: false,
 });
+
+const certAccents = ["yellow", "pink", "cyan", "lavender", "mint", "peach"];
 
 const sertifikat = [
   {
@@ -67,91 +74,106 @@ export default function CertificatesSection() {
   return (
     <section id="sertifikat" className="py-16 md:py-24">
       <AnimatedContent
-        distance={60}
+        distance={50}
         direction="vertical"
         reverse={false}
-        duration={0.7}
+        duration={0.6}
         ease="power3.out"
         initialOpacity={0}
         animateOpacity
         scale={1}
         threshold={0.08}
-        delay={0}>
-        <div className="px-6 md:px-16 lg:px-20 max-w-7xl mx-auto flex flex-col gap-10">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
-            <div>
-              <div className="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-gray-400 tracking-widest uppercase">
-                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                <span>06 // CREDENTIALS</span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
-                My{" "}
-                <span className="text-accent italic font-serif">
-                  Certificates
-                </span>
-              </h2>
-            </div>
-            <p className="font-mono text-xs text-slate-500 dark:text-gray-400 max-w-xs leading-relaxed">
-              Verified training, technical qualifications, and achievement
-              records.
-            </p>
-          </div>
+        delay={0}
+      >
+        <div className="px-5 sm:px-6 md:px-16 lg:px-20 max-w-7xl mx-auto flex flex-col gap-10">
+          <RetroSectionHeader
+            eyebrow="06 // CREDENTIALS"
+            title="My"
+            highlight="Certificates"
+            description="Verified training, technical qualifications, and achievement records."
+            accent="yellow"
+          />
 
           {/* Certificates Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {sertifikat.map((sertif) => (
-              <div
-                key={sertif.id}
-                className="group relative bg-white dark:bg-[#0d1527]/50 border border-slate-200 dark:border-white/10 hover:border-accent/40 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between gap-5 shadow-sm dark:shadow-lg hover:shadow-md dark:hover:shadow-2xl">
-                <div className="flex flex-col gap-3">
-                  <div className="flex justify-between items-center font-mono text-[11px]">
-                    <span className="text-slate-500 dark:text-gray-400">{sertif.org}</span>
-                    <span className="px-2 py-0.5 rounded bg-accent/10 border border-accent/30 text-accent font-medium">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {sertifikat.map((sertif, index) => {
+              const accent = certAccents[index % certAccents.length];
+              return (
+                <RetroWindow
+                  key={sertif.id}
+                  accent={accent}
+                  title={`CERT_0${sertif.id}.DOC`}
+                  icon={<PixelDoc className="w-3.5 h-3.5" />}
+                  compactTitle
+                  showMinMax={false}
+                  titleRight={
+                    <span className="font-pixel text-[9px] px-1.5 py-0.5 border border-[var(--border)] bg-[var(--card)] text-foreground">
                       {sertif.tahun}
                     </span>
+                  }
+                  bodyClassName="p-5 flex flex-col justify-between gap-5"
+                >
+                  <div className="flex flex-col gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-muted-foreground">
+                      {sertif.org}
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-foreground tracking-tight leading-snug">
+                      {sertif.nama}
+                    </h3>
                   </div>
 
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white tracking-tight group-hover:text-accent transition-colors leading-snug">
-                    {sertif.nama}
-                  </h3>
-                </div>
+                  <div className="pt-3.5 border-t-2 border-dashed border-[var(--border-soft)] flex items-center justify-between gap-2">
+                    <span className="retro-tag px-2 py-0.5 text-[10px] font-medium">
+                      {sertif.badge}
+                    </span>
 
-                <div className="pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
-                  <span className="font-mono text-[10px] text-slate-400 dark:text-gray-500">
-                    [{sertif.badge}]
-                  </span>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <button
+                          className="retro-btn px-2.5 py-1.5 text-[11px] min-h-[36px] retro-focus"
+                          type="button"
+                        >
+                          <span>View</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </PopoverTrigger>
 
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <button
-                        className="font-mono text-xs text-slate-600 dark:text-gray-300 hover:text-accent flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded px-1.5 py-0.5"
-                        type="button">
-                        <span>View Certificate</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
-                      </button>
-                    </PopoverTrigger>
-
-                    <PopoverContent
-                      side="top"
-                      align="center"
-                      className="w-auto max-w-none bg-white/95 dark:bg-slate-950/95 border border-slate-200 dark:border-white/15 p-3 shadow-2xl rounded-2xl backdrop-blur-xl">
-                      <div className="flex flex-col gap-2">
-                        <div className="flex justify-between items-center font-mono text-xs text-slate-500 dark:text-gray-400 px-1">
-                          <span className="text-slate-900 dark:text-white font-medium">{sertif.nama}</span>
-                          <span className="text-accent font-semibold">{sertif.org}</span>
-                        </div>
-                        <img
-                          src={sertif.img}
-                          alt={sertif.nama}
-                          className="max-w-[85vw] md:max-w-[45vw] max-h-[55vh] rounded-xl object-contain border border-slate-200 dark:border-white/10"
-                        />
-                      </div>
-                    </PopoverContent>
-                  </Popover>
-                </div>
-              </div>
-            ))}
+                      <PopoverContent
+                        side="top"
+                        align="center"
+                        collisionPadding={16}
+                        className="w-auto max-w-[92vw] p-0 bg-transparent border-0 shadow-none outline-none z-50"
+                      >
+                        <RetroWindow
+                          accent={accent}
+                          title={`PREVIEW: CERT_0${sertif.id}.DOC`}
+                          icon={<PixelDoc className="w-3.5 h-3.5" />}
+                          large
+                          showMinMax={false}
+                          bodyClassName="p-3 bg-[var(--surface-sunken)]"
+                          statusBar={
+                            <>
+                              <span className="font-semibold text-foreground truncate max-w-[260px]">
+                                {sertif.nama}
+                              </span>
+                              <span className="text-[var(--accent)] font-bold">
+                                {sertif.org}
+                              </span>
+                            </>
+                          }
+                        >
+                          <img
+                            src={sertif.img}
+                            alt={sertif.nama}
+                            className="max-w-[82vw] md:max-w-[46vw] max-h-[55vh] object-contain border-2 border-[var(--border)] bg-[var(--card)]"
+                          />
+                        </RetroWindow>
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                </RetroWindow>
+              );
+            })}
           </div>
         </div>
       </AnimatedContent>

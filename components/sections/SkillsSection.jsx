@@ -2,12 +2,16 @@
 
 import dynamic from "next/dynamic";
 import {
-  Code2,
-  Palette,
-  Smartphone,
-  Database,
-  Terminal,
-} from "lucide-react";
+  RetroWindow,
+  RetroSectionHeader,
+} from "@/components/retro/RetroUI";
+import {
+  PixelCode,
+  PixelPalette,
+  PixelPhone,
+  PixelDatabase,
+  PixelTerminal,
+} from "@/components/retro/PixelIcons";
 
 const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
   ssr: false,
@@ -17,84 +21,80 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="py-16 md:py-24">
       <AnimatedContent
-        distance={60}
+        distance={50}
         direction="vertical"
         reverse={false}
-        duration={0.7}
+        duration={0.6}
         ease="power3.out"
         initialOpacity={0}
         animateOpacity
         scale={1}
         threshold={0.08}
-        delay={0}>
-        <div className="px-6 md:px-16 lg:px-20 max-w-7xl mx-auto flex flex-col gap-8">
-          {/* Cinematic Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-gray-400 tracking-widest uppercase">
-                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                <span>03 // TECHNICAL ARSENAL</span>
-              </div>
-              <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">
-                Technical{" "}
-                <span className="text-accent not-italic font-mono">
-                  Arsenal
-                </span>
-              </h2>
-            </div>
+        delay={0}
+      >
+        <div className="px-5 sm:px-6 md:px-16 lg:px-20 max-w-7xl mx-auto flex flex-col gap-8">
+          {/* Header */}
+          <RetroSectionHeader
+            eyebrow="03 // TECHNICAL ARSENAL"
+            title="Technical"
+            highlight="Arsenal"
+            description="A curated display of architectural, engineering, and design capabilities."
+            accent="cyan"
+          />
 
-            <p className="font-mono text-xs text-slate-500 dark:text-gray-400 max-w-xs leading-relaxed">
-              A curated display of architectural, engineering, and design
-              capabilities.
-            </p>
-          </div>
-
-          {/* Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          {/* Grid — exact 12-col arrangement (7 + 5, 4 + 4 + 4) */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* 01. Web Development (Featured Card - 7 cols) */}
-            <div className="md:col-span-7 group relative bg-white dark:bg-[#0d1527]/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-3xl p-7 md:p-8 overflow-hidden transition-all duration-500 hover:border-accent/40 shadow-md dark:shadow-2xl flex flex-col justify-between min-h-[300px]">
-              <div className="absolute top-0 right-0 p-6 pointer-events-none font-mono text-7xl md:text-8xl font-black text-slate-900/[0.04] dark:text-white/[0.03] leading-none select-none">
-                01
-              </div>
-
-              <div className="flex justify-between items-start z-10">
-                <div className="flex flex-col gap-1">
-                  <span className="text-[10px] font-mono text-accent uppercase tracking-widest flex items-center gap-1.5 font-semibold">
-                    <Code2 className="w-3.5 h-3.5" />
-                    PRIMARY ARCHITECTURE
-                  </span>
-                  <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-                    Web Development
-                  </h3>
-                </div>
-                <span className="font-mono text-xs px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-950/70 text-slate-700 dark:text-gray-300 shrink-0">
+            <RetroWindow
+              accent="cyan"
+              title="01_WebDev.exe"
+              icon={<PixelCode className="w-3.5 h-3.5" />}
+              titleRight={
+                <span className="font-pixel text-[9px] px-1.5 py-0.5 border border-[var(--border)] bg-[var(--card)] text-foreground">
                   FULL-STACK
                 </span>
+              }
+              className="md:col-span-7 min-h-[280px]"
+              bodyClassName="p-6 md:p-7 flex flex-col justify-between gap-6 relative"
+              statusBar={
+                <>
+                  <span>PRIMARY ARCHITECTURE</span>
+                  <span>6 MODULES</span>
+                </>
+              }
+            >
+              <div className="flex flex-col gap-2">
+                <span className="font-pixel text-[10px] text-[var(--accent)] tracking-wider">
+                  PRIMARY ARCHITECTURE
+                </span>
+                <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                  Web Development
+                </h3>
               </div>
 
-              <div className="z-10 mt-6">
-                <p className="text-slate-600 dark:text-gray-300 text-sm md:text-base font-light leading-relaxed max-w-xl">
+              <div className="flex flex-col gap-4">
+                <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-xl">
                   Building robust web platforms from scalable API backends to
                   fluid interactive client interfaces using{" "}
-                  <span className="text-slate-900 dark:text-white font-medium border-b border-accent/40">
+                  <span className="text-foreground font-semibold underline decoration-2 decoration-[var(--accent-cyan)]">
                     React
                   </span>
                   ,{" "}
-                  <span className="text-slate-900 dark:text-white font-medium border-b border-accent/40">
+                  <span className="text-foreground font-semibold underline decoration-2 decoration-[var(--accent-cyan)]">
                     Nest
                   </span>
                   ,{" "}
-                  <span className="text-slate-900 dark:text-white font-medium border-b border-accent/40">
+                  <span className="text-foreground font-semibold underline decoration-2 decoration-[var(--accent-cyan)]">
                     Express
                   </span>
                   , and{" "}
-                  <span className="text-slate-900 dark:text-white font-medium border-b border-accent/40">
+                  <span className="text-foreground font-semibold underline decoration-2 decoration-[var(--accent-cyan)]">
                     Go-Lang
                   </span>
                   .
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-5">
+                <div className="flex flex-wrap gap-2">
                   {[
                     "React",
                     "Next.js",
@@ -105,46 +105,52 @@ export default function SkillsSection() {
                   ].map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 font-mono text-[11px] text-slate-700 dark:text-gray-300">
+                      className="retro-tag px-2.5 py-1 text-[11px] font-medium"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
               </div>
-
-              <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
+            </RetroWindow>
 
             {/* 02. UI/UX Design (5 cols) */}
-            <div className="md:col-span-5 group relative bg-white dark:bg-[#0d1527]/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-3xl p-7 md:p-8 overflow-hidden transition-all duration-500 hover:border-accent/40 shadow-md dark:shadow-2xl flex flex-col justify-between min-h-[300px]">
-              <div className="absolute top-0 right-0 p-6 pointer-events-none font-mono text-7xl md:text-8xl font-black text-slate-900/[0.04] dark:text-white/[0.03] leading-none select-none">
-                02
-              </div>
-
-              <div className="flex justify-between items-start z-10">
-                <div className="flex flex-col gap-1">
-                  <span className="text-[10px] font-mono text-accent uppercase tracking-widest flex items-center gap-1.5 font-semibold">
-                    <Palette className="w-3.5 h-3.5" />
-                    VISUAL ERGONOMICS
-                  </span>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-                    UI/UX Design
-                  </h3>
-                </div>
-                <span className="font-mono text-xs px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-950/70 text-slate-700 dark:text-gray-300">
+            <RetroWindow
+              accent="pink"
+              title="02_UIUX_Studio.app"
+              icon={<PixelPalette className="w-3.5 h-3.5" />}
+              titleRight={
+                <span className="font-pixel text-[9px] px-1.5 py-0.5 border border-[var(--border)] bg-[var(--card)] text-foreground">
                   FIGMA
                 </span>
+              }
+              className="md:col-span-5 min-h-[280px]"
+              bodyClassName="p-6 md:p-7 flex flex-col justify-between gap-6"
+              statusBar={
+                <>
+                  <span>VISUAL ERGONOMICS</span>
+                  <span>4 TOOLS</span>
+                </>
+              }
+            >
+              <div className="flex flex-col gap-2">
+                <span className="font-pixel text-[10px] text-[var(--accent-pink-text)] tracking-wider">
+                  VISUAL ERGONOMICS
+                </span>
+                <h3 className="font-display text-3xl font-bold text-foreground tracking-tight">
+                  UI/UX Design
+                </h3>
               </div>
 
-              <div className="z-10 mt-6">
-                <p className="text-slate-600 dark:text-gray-300 text-sm font-light leading-relaxed">
+              <div className="flex flex-col gap-4">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   Crafting precise user interfaces and design systems with{" "}
-                  <span className="text-slate-900 dark:text-white font-medium">Figma</span>.
+                  <span className="text-foreground font-semibold">Figma</span>.
                   Focused on high contrast, usability, and intuitive layout
                   hierarchy.
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-5">
+                <div className="flex flex-wrap gap-2">
                   {[
                     "Figma",
                     "Wireframing",
@@ -153,119 +159,119 @@ export default function SkillsSection() {
                   ].map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 font-mono text-[11px] text-slate-700 dark:text-gray-300">
+                      className="retro-tag px-2.5 py-1 text-[11px] font-medium"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
               </div>
-
-              <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            </div>
+            </RetroWindow>
 
             {/* 03. Mobile Apps (4 cols) */}
-            <div className="md:col-span-4 group relative bg-white dark:bg-[#0d1527]/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-3xl p-6 overflow-hidden transition-all duration-500 hover:border-accent/40 shadow-md dark:shadow-2xl flex flex-col justify-between min-h-[230px]">
-              <div className="flex justify-between items-start">
-                <span className="text-[10px] font-mono text-accent uppercase tracking-widest flex items-center gap-1 font-semibold">
-                  <Smartphone className="w-3 h-3" />
-                  03 // MOBILE
-                </span>
-                <span className="font-mono text-[10px] text-slate-500 dark:text-gray-400">
-                  EXPO / FLUTTER
-                </span>
-              </div>
-
-              <div className="mt-4">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+            <RetroWindow
+              accent="yellow"
+              title="03_Mobile.exe"
+              icon={<PixelPhone className="w-3.5 h-3.5" />}
+              compactTitle
+              showMinMax={false}
+              className="md:col-span-4 min-h-[220px]"
+              bodyClassName="p-5 flex flex-col justify-between gap-4"
+              statusBar={<span>EXPO / FLUTTER</span>}
+            >
+              <div>
+                <h3 className="font-display text-2xl font-bold text-foreground mb-2">
                   Mobile Apps
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-gray-400 font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   Developing cross-platform mobile experiences using{" "}
-                  <span className="text-slate-900 dark:text-white font-medium">React Expo</span> and native
-                  fundamentals in <span className="text-slate-900 dark:text-white font-medium">Flutter</span>.
+                  <span className="text-foreground font-semibold">
+                    React Expo
+                  </span>{" "}
+                  and native fundamentals in{" "}
+                  <span className="text-foreground font-semibold">Flutter</span>
+                  .
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-white/5">
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t-2 border-dashed border-[var(--border-soft)]">
                 {["React Native", "Expo", "Flutter"].map((t) => (
-                  <span
-                    key={t}
-                    className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 font-mono text-[10px] text-slate-600 dark:text-gray-400">
+                  <span key={t} className="retro-tag px-2 py-0.5 text-[10px]">
                     {t}
                   </span>
                 ))}
               </div>
-            </div>
+            </RetroWindow>
 
             {/* 04. Database Management (4 cols) */}
-            <div className="md:col-span-4 group relative bg-white dark:bg-[#0d1527]/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-3xl p-6 overflow-hidden transition-all duration-500 hover:border-accent/40 shadow-md dark:shadow-2xl flex flex-col justify-between min-h-[230px]">
-              <div className="flex justify-between items-start">
-                <span className="text-[10px] font-mono text-accent uppercase tracking-widest flex items-center gap-1 font-semibold">
-                  <Database className="w-3 h-3" />
-                  04 // DATA
-                </span>
-                <span className="font-mono text-[10px] text-slate-500 dark:text-gray-400">
-                  SQL ARCHITECTURE
-                </span>
-              </div>
-
-              <div className="mt-4">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+            <RetroWindow
+              accent="lavender"
+              title="04_Database.db"
+              icon={<PixelDatabase className="w-3.5 h-3.5" />}
+              compactTitle
+              showMinMax={false}
+              className="md:col-span-4 min-h-[220px]"
+              bodyClassName="p-5 flex flex-col justify-between gap-4"
+              statusBar={<span>SQL ARCHITECTURE</span>}
+            >
+              <div>
+                <h3 className="font-display text-2xl font-bold text-foreground mb-2">
                   Database Management
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-gray-400 font-light leading-relaxed">
-                  Structuring normalized relational databases, DDL/DML
-                  queries, and schema optimizations via{" "}
-                  <span className="text-slate-900 dark:text-white font-medium">MySQL</span> &{" "}
-                  <span className="text-slate-900 dark:text-white font-medium">PostgreSQL</span>.
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Structuring normalized relational databases, DDL/DML queries,
+                  and schema optimizations via{" "}
+                  <span className="text-foreground font-semibold">MySQL</span>{" "}
+                  &amp;{" "}
+                  <span className="text-foreground font-semibold">
+                    PostgreSQL
+                  </span>
+                  .
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-white/5">
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t-2 border-dashed border-[var(--border-soft)]">
                 {["MySQL", "PostgreSQL", "Prisma ORM"].map((t) => (
-                  <span
-                    key={t}
-                    className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 font-mono text-[10px] text-slate-600 dark:text-gray-400">
+                  <span key={t} className="retro-tag px-2 py-0.5 text-[10px]">
                     {t}
                   </span>
                 ))}
               </div>
-            </div>
+            </RetroWindow>
 
             {/* 05. General Knowledge & English (4 cols) */}
-            <div className="md:col-span-4 group relative bg-white dark:bg-[#0d1527]/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-3xl p-6 overflow-hidden transition-all duration-500 hover:border-accent/40 shadow-md dark:shadow-2xl flex flex-col justify-between min-h-[230px]">
-              <div className="flex justify-between items-start">
-                <span className="text-[10px] font-mono text-accent uppercase tracking-widest flex items-center gap-1 font-semibold">
-                  <Terminal className="w-3 h-3" />
-                  05 // COMMUNICATION
-                </span>
-                <span className="font-mono text-[10px] text-accent font-semibold">
-                  ENGLISH C1
-                </span>
-              </div>
-
-              <div className="mt-4">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                  General & English
+            <RetroWindow
+              accent="mint"
+              title="05_Comms.txt"
+              icon={<PixelTerminal className="w-3.5 h-3.5" />}
+              compactTitle
+              showMinMax={false}
+              className="md:col-span-4 min-h-[220px]"
+              bodyClassName="p-5 flex flex-col justify-between gap-4"
+              statusBar={<span>ENGLISH C1</span>}
+            >
+              <div>
+                <h3 className="font-display text-2xl font-bold text-foreground mb-2">
+                  General &amp; English
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-gray-400 font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   Fluent technical communication in{" "}
-                  <span className="text-accent font-medium">English</span>,
-                  paired with strong foundational logic in mathematics and
+                  <span className="text-[var(--accent)] font-semibold">
+                    English
+                  </span>
+                  , paired with strong foundational logic in mathematics and
                   analytical subjects.
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-white/5">
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t-2 border-dashed border-[var(--border-soft)]">
                 {["English C1", "Problem Solving", "Logic"].map((t) => (
-                  <span
-                    key={t}
-                    className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 font-mono text-[10px] text-slate-600 dark:text-gray-400">
+                  <span key={t} className="retro-tag px-2 py-0.5 text-[10px]">
                     {t}
                   </span>
                 ))}
               </div>
-            </div>
+            </RetroWindow>
           </div>
         </div>
       </AnimatedContent>

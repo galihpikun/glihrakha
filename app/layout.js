@@ -1,20 +1,40 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Pixelify_Sans,
+  Silkscreen,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-jakarta-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const pixelifySans = Pixelify_Sans({
+  variable: "--font-pixelify-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const silkscreen = Silkscreen({
+  variable: "--font-silkscreen",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata = {
   title: "Galih Rakhasiwi — Software Engineer",
-  description: "Portfolio of Galih Rakhasiwi Putra Kanaya, Software Engineering student at SMK Taruna Bhakti building resilient web systems and full-stack applications.",
+  description:
+    "Portfolio of Galih Rakhasiwi Putra Kanaya, Software Engineering student at SMK Taruna Bhakti building resilient web systems and full-stack applications.",
 };
 
 export default function RootLayout({ children }) {
@@ -46,7 +66,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-[#16C47F] selection:text-slate-950 transition-colors duration-300`}
+        className={`${jakartaSans.variable} ${pixelifySans.variable} ${silkscreen.variable} ${ibmPlexMono.variable} antialiased selection:bg-[var(--accent-fill)] selection:text-[var(--ink)]`}
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
