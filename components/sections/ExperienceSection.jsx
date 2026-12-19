@@ -7,6 +7,7 @@ import ExperienceGallery from "@/components/experience/ExperienceGallery";
 import ExperienceDetails from "@/components/experience/ExperienceDetails";
 import { experiencesData } from "@/components/experience/experiencesData";
 import { RetroSectionHeader } from "@/components/retro/RetroUI";
+import Shuffle from "@/components/Shuffle";
 
 const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
   ssr: false,
@@ -38,8 +39,50 @@ export default function ExperienceSection() {
         <div className="px-5 sm:px-6 md:px-16 lg:px-20 max-w-7xl mx-auto flex flex-col gap-10">
           <RetroSectionHeader
             eyebrow="05 // CAREER LOG"
-            title="Work"
-            highlight="Experience"
+            titleContent={
+              <span className="flex flex-wrap items-baseline gap-x-2.5">
+                <Shuffle
+                  text="Work"
+                  tag="span"
+                  textAlign="left"
+                  duration={0.35}
+                  shuffleTimes={1}
+                  stagger={0.03}
+                  threshold={0.05}
+                  rootMargin="0px"
+                  triggerOnce={true}
+                  respectReducedMotion={true}
+                  triggerOnHover={true}
+                  className="font-display font-bold tracking-tight text-foreground"
+                  style={{
+                    textTransform: "none",
+                    fontSize: "inherit",
+                    lineHeight: "inherit",
+                  }}
+                />
+                <span className="text-[var(--accent)] underline decoration-4 decoration-[var(--accent-pink)] underline-offset-4">
+                  <Shuffle
+                    text="Experience"
+                    tag="span"
+                    textAlign="left"
+                    duration={0.38}
+                    shuffleTimes={1}
+                    stagger={0.035}
+                    threshold={0.05}
+                    rootMargin="0px"
+                    triggerOnce={true}
+                    respectReducedMotion={true}
+                    triggerOnHover={true}
+                    className="font-display font-bold tracking-tight text-[var(--accent)]"
+                    style={{
+                      textTransform: "none",
+                      fontSize: "inherit",
+                      lineHeight: "inherit",
+                    }}
+                  />
+                </span>
+              </span>
+            }
             description="Professional milestones and hands-on engineering roles."
             accent="peach"
           />

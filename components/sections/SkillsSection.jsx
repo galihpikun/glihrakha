@@ -12,6 +12,7 @@ import {
   PixelDatabase,
   PixelTerminal,
 } from "@/components/retro/PixelIcons";
+import Shuffle from "@/components/Shuffle";
 
 const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
   ssr: false,
@@ -36,8 +37,50 @@ export default function SkillsSection() {
           {/* Header */}
           <RetroSectionHeader
             eyebrow="03 // TECHNICAL ARSENAL"
-            title="Technical"
-            highlight="Arsenal"
+            titleContent={
+              <span className="flex flex-wrap items-baseline gap-x-2.5">
+                <Shuffle
+                  text="Technical"
+                  tag="span"
+                  textAlign="left"
+                  duration={0.35}
+                  shuffleTimes={1}
+                  stagger={0.03}
+                  threshold={0.05}
+                  rootMargin="0px"
+                  triggerOnce={true}
+                  respectReducedMotion={true}
+                  triggerOnHover={true}
+                  className="font-display font-bold tracking-tight text-foreground"
+                  style={{
+                    textTransform: "none",
+                    fontSize: "inherit",
+                    lineHeight: "inherit",
+                  }}
+                />
+                <span className="text-[var(--accent)] underline decoration-4 decoration-[var(--accent-pink)] underline-offset-4">
+                  <Shuffle
+                    text="Arsenal"
+                    tag="span"
+                    textAlign="left"
+                    duration={0.38}
+                    shuffleTimes={1}
+                    stagger={0.035}
+                    threshold={0.05}
+                    rootMargin="0px"
+                    triggerOnce={true}
+                    respectReducedMotion={true}
+                    triggerOnHover={true}
+                    className="font-display font-bold tracking-tight text-[var(--accent)]"
+                    style={{
+                      textTransform: "none",
+                      fontSize: "inherit",
+                      lineHeight: "inherit",
+                    }}
+                  />
+                </span>
+              </span>
+            }
             description="A curated display of architectural, engineering, and design capabilities."
             accent="cyan"
           />

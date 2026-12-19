@@ -5,6 +5,10 @@ import dynamic from "next/dynamic";
 import { ArrowUpRight, Github, Globe } from "lucide-react";
 import { RetroSectionHeader, RetroTitleBar } from "@/components/retro/RetroUI";
 import { PixelBrowser } from "@/components/retro/PixelIcons";
+import DepthText from "@/components/DepthText";
+import CountUp from "@/components/CountUp";
+import OtherProjectsDialog from "@/components/projects/OtherProjectsDialog";
+import { otherProjectsData } from "@/components/projects/otherProjectsData";
 
 const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
   ssr: false,
@@ -79,6 +83,9 @@ const projectsData = [
 ];
 
 export default function ProjectsSection() {
+  const featuredProjects = projectsData.slice(0, 5);
+  const totalProjects = projectsData.length + otherProjectsData.length;
+
   return (
     <section id="projects" className="py-16 md:py-24">
       <AnimatedContent
@@ -96,15 +103,66 @@ export default function ProjectsSection() {
         <div className="px-5 sm:px-6 md:px-16 lg:px-20 max-w-7xl mx-auto flex flex-col gap-10">
           <RetroSectionHeader
             eyebrow="04 // SELECTED WORKS"
-            title="Featured"
-            highlight="Projects"
-            description="Engineered systems and digital products built for speed and utility."
             accent="pink"
+            titleContent={
+              <span className="flex flex-wrap items-baseline gap-x-3 gap-y-2 py-1">
+                <DepthText
+                  text="Featured"
+                  layers={10}
+                  depth={1.2}
+                  faceColor="var(--foreground)"
+                  depthColor="var(--accent-lavender)"
+                  tilt={4}
+                  autoOrbit={false}
+                  pointerTracking={true}
+                  shadow={false}
+                  fontSize="clamp(2.25rem, 5vw, 3.1rem)"
+                  fontWeight={700}
+                  className="font-display"
+                />
+                <DepthText
+                  text="Projects"
+                  layers={10}
+                  depth={1.2}
+                  faceColor="var(--accent)"
+                  depthColor="var(--accent-cyan)"
+                  tilt={4}
+                  autoOrbit={false}
+                  pointerTracking={true}
+                  shadow={false}
+                  fontSize="clamp(2.25rem, 5vw, 3.1rem)"
+                  fontWeight={700}
+                  className="font-display"
+                />
+              </span>
+            }
+            rightSlot={
+              <div
+                className="retro-window self-start sm:self-end flex items-center gap-3.5 px-3.5 py-2.5 shrink-0"
+                data-win-accent="mint"
+              >
+                <span className="font-pixel text-[10px] tracking-wider text-muted-foreground uppercase whitespace-nowrap">
+                  TOTAL PROJECTS
+                </span>
+                <span className="retro-inset px-2.5 py-1 flex items-center justify-center min-w-[3.25rem]">
+                  <CountUp
+                    from={0}
+                    to={totalProjects}
+                    duration={1.4}
+                    mode="roll"
+                    easing="expo"
+                    prefix={totalProjects < 10 ? "0" : ""}
+                    trigger="view"
+                    className="font-pixel text-2xl sm:text-3xl font-bold leading-none text-[var(--accent)]"
+                  />
+                </span>
+              </div>
+            }
           />
 
           <div className="flex flex-col gap-8">
             {/* HERO / FEATURED PROJECT 01 (SnipSnip) */}
-            {projectsData.slice(0, 1).map((project) => (
+            {featuredProjects.slice(0, 1).map((project) => (
               <Link
                 key={project.id}
                 href={project.link}
@@ -195,7 +253,7 @@ export default function ProjectsSection() {
 
             {/* SECONDARY PROJECTS GRID (2x2) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-              {projectsData.slice(1).map((project, idx) => (
+              {featuredProjects.slice(1).map((project, idx) => (
                 <Link
                   key={project.id}
                   href={project.link}
@@ -279,6 +337,11 @@ export default function ProjectsSection() {
                   </div>
                 </Link>
               ))}
+            </div>
+
+            {/* Other Projects Archive Trigger */}
+            <div className="flex justify-center pt-2">
+              <OtherProjectsDialog projects={otherProjectsData} />
             </div>
           </div>
         </div>

@@ -125,7 +125,9 @@ export function RetroSectionHeader({
   eyebrow,
   title,
   highlight,
+  titleContent = null,
   description,
+  rightSlot = null,
   accent = "mint",
   showBorder = true,
   className = "",
@@ -146,17 +148,22 @@ export function RetroSectionHeader({
           <span>{eyebrow}</span>
         </span>
         <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.02]">
-          {title}{" "}
-          <span className="text-[var(--accent)] underline decoration-4 decoration-[var(--accent-pink)] underline-offset-4">
-            {highlight}
-          </span>
+          {titleContent ?? (
+            <>
+              {title}{" "}
+              <span className="text-[var(--accent)] underline decoration-4 decoration-[var(--accent-pink)] underline-offset-4">
+                {highlight}
+              </span>
+            </>
+          )}
         </h2>
       </div>
-      {description && (
-        <p className="retro-inset px-3 py-2 font-mono text-xs text-muted-foreground max-w-xs leading-relaxed">
-          {description}
-        </p>
-      )}
+      {rightSlot ??
+        (description && (
+          <p className="retro-inset px-3 py-2 font-mono text-xs text-muted-foreground max-w-xs leading-relaxed">
+            {description}
+          </p>
+        ))}
     </div>
   );
 }
