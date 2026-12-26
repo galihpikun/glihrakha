@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import AnimatedContent from "@/components/AnimatedContent";
 import {
   RetroWindow,
   RetroSectionHeader,
@@ -13,10 +13,6 @@ import {
   PixelTerminal,
 } from "@/components/retro/PixelIcons";
 import Shuffle from "@/components/Shuffle";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 export default function SkillsSection() {
   return (

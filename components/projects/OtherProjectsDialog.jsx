@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   Dialog,
   DialogClose,
@@ -10,8 +11,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { PixelFolder } from "@/components/retro/PixelIcons";
-import ArchiveProjectCard from "./ArchiveProjectCard";
 import { otherProjectsData } from "./otherProjectsData";
+
+const ArchiveProjectCard = dynamic(() => import("./ArchiveProjectCard"));
 
 export default function OtherProjectsDialog({ projects = otherProjectsData }) {
   const count = projects.length;

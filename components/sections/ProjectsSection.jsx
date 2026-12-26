@@ -1,18 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { ArrowUpRight, Github, Globe } from "lucide-react";
+import AnimatedContent from "@/components/AnimatedContent";
 import { RetroSectionHeader, RetroTitleBar } from "@/components/retro/RetroUI";
 import { PixelBrowser } from "@/components/retro/PixelIcons";
 import DepthText from "@/components/DepthText";
 import CountUp from "@/components/CountUp";
 import OtherProjectsDialog from "@/components/projects/OtherProjectsDialog";
 import { otherProjectsData } from "@/components/projects/otherProjectsData";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 const projectsData = [
   {
@@ -199,12 +196,12 @@ export default function ProjectsSection() {
                 <div className="flex flex-col lg:flex-row items-stretch">
                   <div className="lg:w-3/5 p-3 bg-[var(--surface-sunken)] lg:border-r-2 lg:border-[var(--border)]">
                     <div className="relative h-full min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] border-2 border-[var(--border)] overflow-hidden bg-[var(--ink)]">
-                      <img
+                      <Image
                         src={project.image}
                         alt={project.title}
-                        width="800"
-                        height="500"
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                       />
                     </div>
                   </div>
@@ -285,12 +282,12 @@ export default function ProjectsSection() {
                     {/* Screenshot */}
                     <div className="p-2.5 bg-[var(--surface-sunken)] border-b-2 border-[var(--border)]">
                       <div className="relative w-full aspect-[16/10] overflow-hidden border-2 border-[var(--border)] bg-[var(--ink)]">
-                        <img
+                        <Image
                           src={project.image}
                           alt={project.title}
-                          width="640"
-                          height="400"
-                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                         />
                       </div>
                     </div>

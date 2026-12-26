@@ -1,13 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import Loop from "@/components/Loop";
+import AnimatedContent from "@/components/AnimatedContent";
 import { RetroWindow } from "@/components/retro/RetroUI";
 import { PixelComputer, PixelImage } from "@/components/retro/PixelIcons";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 export default function HeroSection() {
   return (
@@ -105,13 +102,13 @@ export default function HeroSection() {
               }
             >
               <div className="relative overflow-hidden border-2 border-[var(--border)] bg-[var(--ink)] aspect-[3/4] w-full group">
-                <img
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                <Image
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   src="/images/ross.jpeg"
                   alt="Ross - Galih Rakha Avatar"
-                  width="288"
-                  height="384"
-                  fetchPriority="high"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 256px, 288px"
                 />
                 <div className="absolute top-2 right-2 px-2 py-0.5 border-2 border-[var(--border)] bg-[var(--accent-yellow)] text-[#1c163a] font-pixel text-[9px] shadow-[2px_2px_0_var(--bevel-deep)]">
                   #01

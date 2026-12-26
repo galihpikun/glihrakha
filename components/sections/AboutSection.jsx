@@ -1,7 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { Download } from "lucide-react";
+import AnimatedContent from "@/components/AnimatedContent";
 import PopCultureSection from "@/components/pop-culture/PopCultureSection";
 import {
   RetroWindow,
@@ -12,10 +13,6 @@ import {
   PixelImage,
   PixelDoc,
 } from "@/components/retro/PixelIcons";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 export default function AboutSection() {
   return (
@@ -116,12 +113,13 @@ export default function AboutSection() {
                 }
               >
                 <div className="relative overflow-hidden border-2 border-[var(--border)] bg-[var(--ink)] group">
-                  <img
+                  <Image
                     className="w-full h-64 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     src="/images/lubac.jpeg"
                     alt="Galih Rakhasiwi Portrait"
-                    width="480"
-                    height="256"
+                    width={480}
+                    height={256}
+                    sizes="(max-width: 1024px) 100vw, 420px"
                   />
                 </div>
               </RetroWindow>

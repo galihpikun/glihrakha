@@ -1,13 +1,20 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import VibeGameWindow from "./VibeGameWindow";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+
+const VibeGameWindow = dynamic(() => import("./VibeGameWindow"), {
+  ssr: false,
+});
 
 export default function VibeLauncher() {
   const [isVisible, setIsVisible] = useState(true);
   const [isGameOpen, setIsGameOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [openCount, setOpenCount] = useState(0);
   const timerRef = useRef(null);
+  const isVisibleRef = useRef(true);
   const [prefersReduced, setPrefersReduced] = useState(false);
 
   useEffect(() => {
@@ -21,9 +28,13 @@ export default function VibeLauncher() {
   useEffect(() => {
     const handleScroll = () => {
       if (isGameOpen) return;
-      setIsVisible(false);
+      if (isVisibleRef.current) {
+        isVisibleRef.current = false;
+        setIsVisible(false);
+      }
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
+        isVisibleRef.current = true;
         setIsVisible(true);
       }, 900);
     };
@@ -53,6 +64,7 @@ export default function VibeLauncher() {
       >
         <button
           onClick={() => {
+            setHasOpened(true);
             setIsGameOpen(true);
             setOpenCount((c) => c + 1);
           }}
@@ -60,21 +72,24 @@ export default function VibeLauncher() {
           aria-label="Open Vibe Terminal"
           className="w-11 h-11 rounded-full overflow-hidden border-2 border-[var(--border)] bg-[var(--accent-fill)] shadow-[3px_3px_0_var(--bevel-deep)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--bevel-deep)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-150 retro-focus"
         >
-          <img
+          <Image
             src="/images/vibe.jpeg"
             alt="Vibe"
-            width="44"
-            height="44"
+            width={44}
+            height={44}
+            sizes="44px"
             className="w-full h-full object-cover"
           />
         </button>
       </div>
 
-      <VibeGameWindow
-        key={openCount}
-        isOpen={isGameOpen}
-        onClose={() => setIsGameOpen(false)}
-      />
+      {hasOpened && (
+        <VibeGameWindow
+          key={openCount}
+          isOpen={isGameOpen}
+          onClose={() => setIsGameOpen(false)}
+        />
+      )}
     </>
   );
 }

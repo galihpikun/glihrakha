@@ -2,14 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { Linkedin, Github, Instagram, Phone, Copy, Check } from "lucide-react";
+import AnimatedContent from "@/components/AnimatedContent";
 import { RetroWindow } from "@/components/retro/RetroUI";
 import { PixelMail, PixelFolder } from "@/components/retro/PixelIcons";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 export default function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);

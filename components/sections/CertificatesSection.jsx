@@ -1,7 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import AnimatedContent from "@/components/AnimatedContent";
 import {
   Popover,
   PopoverContent,
@@ -12,10 +13,6 @@ import {
   RetroWindow,
 } from "@/components/retro/RetroUI";
 import { PixelDoc } from "@/components/retro/PixelIcons";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 const certAccents = ["yellow", "pink", "cyan", "lavender", "mint", "peach"];
 
@@ -162,10 +159,13 @@ export default function CertificatesSection() {
                             </>
                           }
                         >
-                          <img
+                          <Image
                             src={sertif.img}
                             alt={sertif.nama}
-                            className="max-w-[82vw] md:max-w-[46vw] max-h-[55vh] object-contain border-2 border-[var(--border)] bg-[var(--card)]"
+                            width={877}
+                            height={621}
+                            sizes="(max-width: 768px) 82vw, 46vw"
+                            className="max-w-[82vw] md:max-w-[46vw] max-h-[55vh] w-auto h-auto object-contain border-2 border-[var(--border)] bg-[var(--card)]"
                           />
                         </RetroWindow>
                       </PopoverContent>

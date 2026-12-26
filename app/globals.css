@@ -228,11 +228,19 @@ html {
    DESKTOP WALLPAPER & RETRO SURFACES
    ========================================================================== */
 .retro-desktop {
+  position: relative;
+  color: var(--foreground);
+}
+
+.retro-desktop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-color: var(--background);
   background-image: var(--desktop-bg-image);
   background-size: 16px 16px, 100% 100%;
-  background-attachment: fixed;
-  color: var(--foreground);
 }
 
 .retro-window {

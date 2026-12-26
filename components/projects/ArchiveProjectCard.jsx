@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
 import { RetroTitleBar } from "@/components/retro/RetroUI";
 import { PixelBrowser } from "@/components/retro/PixelIcons";
@@ -24,12 +25,12 @@ export default function ArchiveProjectCard({ project, index }) {
       {/* Thumbnail */}
       <div className="p-2 bg-[var(--surface-sunken)] border-b-2 border-[var(--border)]">
         <div className="relative w-full aspect-[16/10] overflow-hidden border-2 border-[var(--border)] bg-[var(--ink)]">
-          <img
+          <Image
             src={project.image}
             alt={project.title}
-            width="480"
-            height="300"
-            className="w-full h-full object-cover object-top"
+            fill
+            sizes="(max-width: 640px) 100vw, 420px"
+            className="object-cover object-top"
           />
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { RetroWindow } from "@/components/retro/RetroUI";
 import { PixelImage } from "@/components/retro/PixelIcons";
@@ -99,12 +100,13 @@ export default function ExperienceGallery({
                 isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
               }`}
             >
-              <img
+              <Image
                 src={src}
                 alt={`${company} preview ${index + 1}`}
-                width="640"
-                height="480"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                className="object-cover"
               />
             </div>
           );

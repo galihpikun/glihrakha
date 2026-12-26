@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export default function AlbumArtwork({ artwork, isPlaying, alt = "Album Artwork" }) {
   return (
     <div className="relative flex items-center justify-center shrink-0">
@@ -16,11 +18,12 @@ export default function AlbumArtwork({ artwork, isPlaying, alt = "Album Artwork"
 
         {/* Artwork Image */}
         <div className="relative w-full h-full rounded-full overflow-hidden border border-white/20">
-          <img
+          <Image
             src={artwork}
             alt={alt}
-            width="96"
-            height="96"
+            width={96}
+            height={96}
+            sizes="96px"
             className="w-full h-full object-cover select-none pointer-events-none"
           />
         </div>

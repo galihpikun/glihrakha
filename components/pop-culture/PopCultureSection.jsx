@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import VideoPreview from "./VideoPreview";
-import MusicPlayer from "./MusicPlayer";
 import { moviesData, albumsData, animeGamesData } from "./popCultureData";
 import { RetroWindow } from "@/components/retro/RetroUI";
 import {
@@ -16,6 +15,9 @@ import {
   PixelDisc,
   PixelGamepad,
 } from "@/components/retro/PixelIcons";
+
+const VideoPreview = dynamic(() => import("./VideoPreview"), { ssr: false });
+const MusicPlayer = dynamic(() => import("./MusicPlayer"), { ssr: false });
 
 export default function PopCultureSection() {
   const [activePopover, setActivePopover] = useState(null);

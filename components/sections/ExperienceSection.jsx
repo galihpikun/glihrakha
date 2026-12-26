@@ -1,17 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
+import AnimatedContent from "@/components/AnimatedContent";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import ExperienceGallery from "@/components/experience/ExperienceGallery";
 import ExperienceDetails from "@/components/experience/ExperienceDetails";
 import { experiencesData } from "@/components/experience/experiencesData";
 import { RetroSectionHeader } from "@/components/retro/RetroUI";
 import Shuffle from "@/components/Shuffle";
-
-const AnimatedContent = dynamic(() => import("@/components/AnimatedContent"), {
-  ssr: false,
-});
 
 const tabTriggerClass =
   "flex-1 py-2.5 px-3 sm:px-4 font-pixel text-[10px] sm:text-[11px] tracking-wide whitespace-nowrap rounded-t-[2px] rounded-b-none border-2 border-[var(--border)] border-b-2 transition-colors cursor-pointer min-h-[44px] bg-[var(--surface-chrome)] text-muted-foreground hover:text-foreground hover:bg-[var(--secondary)] shadow-[inset_1px_1px_0_var(--bevel-light)] data-[state=active]:bg-[var(--card)] data-[state=active]:text-foreground data-[state=active]:border-b-[var(--card)] data-[state=active]:shadow-[inset_2px_2px_0_var(--bevel-light)] data-[state=active]:translate-y-[2px] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--accent)] focus-visible:outline-offset-[-4px]";
