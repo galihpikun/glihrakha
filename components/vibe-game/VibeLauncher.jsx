@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 
-const VibeGameWindow = dynamic(() => import("./VibeGameWindow"), {
+const FlashGameWindow = dynamic(() => import("./FlashGameWindow"), {
   ssr: false,
 });
 
@@ -69,7 +69,8 @@ export default function VibeLauncher() {
             setOpenCount((c) => c + 1);
           }}
           type="button"
-          aria-label="Open Vibe Terminal"
+          aria-label="Play Papa's Hot Doggeria"
+          title="Play Papa's Hot Doggeria"
           className="w-11 h-11 rounded-full overflow-hidden border-2 border-[var(--border)] bg-[var(--accent-fill)] shadow-[3px_3px_0_var(--bevel-deep)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--bevel-deep)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-150 retro-focus"
         >
           <Image
@@ -84,7 +85,7 @@ export default function VibeLauncher() {
       </div>
 
       {hasOpened && (
-        <VibeGameWindow
+        <FlashGameWindow
           key={openCount}
           isOpen={isGameOpen}
           onClose={() => setIsGameOpen(false)}
